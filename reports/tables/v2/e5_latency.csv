@@ -1,0 +1,4 @@
+input,lines,first_predict_ms,warm_predict_ms_median,explain_ms,similar_ms
+smartbugs longest (unchecked_low_level_calls/0x663e4229142a27f00bafb5d087e1e730648314c3.sol),2470.0000,87.2232,89.4118,414.2054,
+synthetic 10x long file,24700.0000,406.1784,344.4359,1222.4962,
+cold start: load all model files,,1945.7264,,,

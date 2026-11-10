@@ -54,7 +54,7 @@ def check_frozen(allow_untagged: bool = False) -> str:
         rel = (path("models_dir") / "thresholds.json").relative_to(ROOT).as_posix()
         tag = subprocess.run(["git", "-C", str(ROOT), "rev-parse", "-q", "--verify", f"refs/tags/{tname}"],
                              capture_output=True, text=True).stdout.strip()
-        dirty = subprocess.run(["git", "-C", str(ROOT), "diff", "--quiet", tname, "--", rel]).returncode if tag else 1
+        dirty = subprocess.run(["git", "-C", str(ROOT), "diff", "--quiet", f"refs/tags/{tname}", "--", rel]).returncode if tag else 1
     except FileNotFoundError:
         tag, dirty = "", 1
     if (not tag or dirty) and not allow_untagged:

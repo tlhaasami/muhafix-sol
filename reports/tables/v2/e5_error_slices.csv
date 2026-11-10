@@ -1,0 +1,11 @@
+slice,value,contracts,label_positives,positives_per_contract,micro_recall,micro_precision
+len_bucket,shortest 25%,2437,1570,0.6442,0.8242,0.5766
+len_bucket,short-mid,2434,1989,0.8172,0.8034,0.5221
+len_bucket,mid-long,2435,4972,2.0419,0.9451,0.6268
+len_bucket,longest 25%,2435,6973,2.8637,0.9696,0.7299
+solidity,0.4,2039,2475,1.2138,0.8630,0.6037
+solidity,0.5,1144,1494,1.3059,0.9157,0.6732
+solidity,0.6,1977,3069,1.5524,0.9260,0.7073
+solidity,0.7,775,984,1.2697,0.9136,0.5658
+solidity,0.8,3683,7349,1.9954,0.9507,0.6546
+solidity,unknown,123,133,1.0813,0.9023,0.5607

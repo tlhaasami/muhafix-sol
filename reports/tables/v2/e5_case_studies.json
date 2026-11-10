@@ -1,0 +1,255 @@
+[
+  {
+    "kind": "success",
+    "id": "bad_randomness/random_number_generator.sol",
+    "class": "bad-randomness",
+    "probability": 1.0,
+    "flagged": true,
+    "top_lines": [
+      24,
+      22
+    ],
+    "code_lines": 11,
+    "vulnerable_lines": [
+      12,
+      18,
+      20,
+      22
+    ],
+    "top_line_text": [
+      "return uint256((h / x)) % max + 1;",
+      "uint256 h = uint256(blockhash(seed));"
+    ],
+    "vulnerable_text": [
+      "uint256 private salt =  block.timestamp;",
+      "uint256 y = salt * block.number / (salt % 5);",
+      "uint256 seed = block.number / 3 + (salt % 300) + y;"
+    ]
+  },
+  {
+    "kind": "success",
+    "id": "unchecked_low_level_calls/lotto.sol",
+    "class": "unchecked-calls",
+    "probability": 0.9999850988388062,
+    "flagged": true,
+    "top_lines": [
+      20,
+      27,
+      12
+    ],
+    "code_lines": 15,
+    "vulnerable_lines": [
+      20,
+      27
+    ],
+    "top_line_text": [
+      "winner.send(winAmount);",
+      "msg.sender.send(this.balance);",
+      "address public winner;"
+    ],
+    "vulnerable_text": [
+      "winner.send(winAmount);",
+      "msg.sender.send(this.balance);"
+    ]
+  },
+  {
+    "kind": "success",
+    "id": "bad_randomness/blackjack.sol",
+    "class": "bad-randomness",
+    "probability": 0.9969294667243958,
+    "flagged": true,
+    "top_lines": [
+      21,
+      19,
+      200
+    ],
+    "code_lines": 223,
+    "vulnerable_lines": [
+      17,
+      19,
+      21
+    ],
+    "top_line_text": [
+      "return uint8(uint256(keccak256(block.blockhash(b), player, cardNumber, timestamp)) % 52);",
+      "uint timestamp = block.timestamp;",
+      "return;"
+    ],
+    "vulnerable_text": [
+      "uint b = block.number;",
+      "uint timestamp = block.timestamp;",
+      "return uint8(uint256(keccak256(block.blockhash(b), player, cardNumber, timestamp)) % 52);"
+    ]
+  },
+  {
+    "kind": "success",
+    "id": "unchecked_low_level_calls/0x663e4229142a27f00bafb5d087e1e730648314c3.sol",
+    "class": "unchecked-calls",
+    "probability": 0.9906551241874695,
+    "flagged": true,
+    "top_lines": [
+      1152,
+      760,
+      425
+    ],
+    "code_lines": 1254,
+    "vulnerable_lines": [
+      1152,
+      1496,
+      2467
+    ],
+    "top_line_text": [
+      "msg.sender.send(autoBirthFee);",
+      "let srcpart := and(mload(_src), not(mask))",
+      "{"
+    ],
+    "vulnerable_text": [
+      "msg.sender.send(autoBirthFee);",
+      "bool res = nftAddress.send(this.balance);",
+      "cfoAddress.send(balance - subtractFees);"
+    ]
+  },
+  {
+    "kind": "success",
+    "id": "reentrancy/reentrancy_insecure.sol",
+    "class": "reentrancy",
+    "probability": 0.9162574410438538,
+    "flagged": true,
+    "top_lines": [
+      17,
+      19,
+      15
+    ],
+    "code_lines": 10,
+    "vulnerable_lines": [
+      17
+    ],
+    "top_line_text": [
+      "(bool success, ) = msg.sender.call.value(amountToWithdraw)(\"\");",
+      "userBalances[msg.sender] = 0;",
+      "uint amountToWithdraw = userBalances[msg.sender];"
+    ],
+    "vulnerable_text": [
+      "(bool success, ) = msg.sender.call.value(amountToWithdraw)(\"\");"
+    ]
+  },
+  {
+    "kind": "failure",
+    "id": "bad_randomness/old_blockhash.sol",
+    "class": "bad-randomness",
+    "probability": 8.486273873131722e-05,
+    "flagged": false,
+    "top_lines": [
+      35,
+      24,
+      18
+    ],
+    "code_lines": 25,
+    "vulnerable_lines": [
+      35
+    ],
+    "top_line_text": [
+      "bytes32 answer = blockhash(guesses[msg.sender].block);",
+      "function lockInGuess(bytes32 hash) public payable {",
+      "mapping(address => guess) guesses;"
+    ],
+    "vulnerable_text": [
+      "bytes32 answer = blockhash(guesses[msg.sender].block);"
+    ]
+  },
+  {
+    "kind": "failure",
+    "id": "unchecked_low_level_calls/0x0cbe050f75bc8f8c2d6c0d249fea125fd6e1acc9.sol",
+    "class": "unchecked-calls",
+    "probability": 0.0005188009818084538,
+    "flagged": false,
+    "top_lines": [
+      12
+    ],
+    "code_lines": 6,
+    "vulnerable_lines": [
+      12
+    ],
+    "top_line_text": [
+      "a.call();"
+    ],
+    "vulnerable_text": [
+      "a.call();"
+    ]
+  },
+  {
+    "kind": "failure",
+    "id": "unchecked_low_level_calls/0xf2570186500a46986f3139f65afedc2afe4f445d.sol",
+    "class": "unchecked-calls",
+    "probability": 0.0005423728725872934,
+    "flagged": false,
+    "top_lines": [
+      18,
+      10,
+      14
+    ],
+    "code_lines": 10,
+    "vulnerable_lines": [
+      18
+    ],
+    "top_line_text": [
+      "fuck.call(bytes4(sha3(\"giveBlockReward()\")));",
+      "address fuck = 0xc63e7b1DEcE63A77eD7E4Aeef5efb3b05C81438D;",
+      "function makeOldFucks(uint32 number) {"
+    ],
+    "vulnerable_text": [
+      "fuck.call(bytes4(sha3(\"giveBlockReward()\")));"
+    ]
+  },
+  {
+    "kind": "failure",
+    "id": "reentrancy/spank_chain_payment.sol",
+    "class": "reentrancy",
+    "probability": 0.9984835982322693,
+    "flagged": true,
+    "top_lines": [
+      244,
+      106,
+      406
+    ],
+    "code_lines": 658,
+    "vulnerable_lines": [
+      426,
+      430
+    ],
+    "top_line_text": [
+      "balances[msg.sender] = _initialAmount;",
+      "for (uint i = 0; i < len; i += 2) {",
+      "require(Channels[_lcID].token.transferFrom(msg.sender, this, _balances[1]),\"CreateChannel: token transfer failure\");"
+    ],
+    "vulnerable_text": [
+      "Channels[_lcID].partyAddresses[0].transfer(Channels[_lcID].ethBalances[0]);",
+      "require(Channels[_lcID].token.transfer(Channels[_lcID].partyAddresses[0], Channels[_lcID].erc20Balances[0]),\"CreateChannel: token transfer failure\");"
+    ]
+  },
+  {
+    "kind": "failure",
+    "id": "unchecked_low_level_calls/0x19cf8481ea15427a98ba3cdd6d9e14690011ab10.sol",
+    "class": "unchecked-calls",
+    "probability": 0.6593189239501953,
+    "flagged": true,
+    "top_lines": [
+      467,
+      374,
+      326
+    ],
+    "code_lines": 320,
+    "vulnerable_lines": [
+      439,
+      465
+    ],
+    "top_line_text": [
+      "function migrate(uint256 _value) external {",
+      "t.coinContract.transfer(receiver, amount);",
+      "function () payable  public {"
+    ],
+    "vulnerable_text": [
+      "owner.send(this.balance - SubX);",
+      "owner.send(this.balance);"
+    ]
+  }
+]

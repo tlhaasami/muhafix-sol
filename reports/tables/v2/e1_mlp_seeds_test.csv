@@ -1,0 +1,4 @@
+seed,input,test_macro_pr_auc,test_macro_f1,test_macro_f2
+44,tfidf,0.8642,0.7370,0.8265
+mean,,0.8642,0.7370,0.8265
+std,,0.0000,0.0000,0.0000

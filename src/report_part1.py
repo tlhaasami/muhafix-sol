@@ -36,7 +36,8 @@ def front_matter(doc, f: Facts) -> None:
     e1 = f.t["e1_test_summary"]
     e1p = f.e1(f.primary) if e1 is not None else None
     e3 = f.t["e3_summary"]
-    pooled = e3[e3.key == f.primary]["smartbugs_pooled_recall_confirmed"].iloc[0] if e3 is not None else None
+    pooled = (e3[e3.key == f.primary]["smartbugs_pooled_recall_confirmed_no_overlap"].iloc[0]
+              if e3 is not None and "smartbugs_pooled_recall_confirmed_no_overlap" in e3 else None)
     text = (
         "Smart contracts hold real money and cannot be patched after deployment, yet professional audits are slow "
         "and expensive. Muhafiz.sol is a machine-learning triage tool that reads the Solidity source of an Ethereum "
@@ -49,7 +50,10 @@ def front_matter(doc, f: Facts) -> None:
         text += (f"The selected {model_lc(MODEL_NAMES[f.primary])} reaches a macro PR-AUC of {e1p['macro_pr_auc']:.3f} "
                  f"(95 % CI {e1p['macro_pr_auc_ci']}) on the held-out test split")
         text += (f" and flags {pct(pooled)} of the SmartBugs contracts in the three categories with a confirmed "
-                 "label mapping. " if pooled is not None else ". ")
+                 "label mapping that have no copy in the training data. Some SmartBugs contracts turned out to also "
+                 "occur in the training pool; a second model retrained without them (model-v2, section 5.5) gives "
+                 "the same test score and confirms an independent SmartBugs recall of about one half. "
+                 if pooled is not None else ". ")
     text += ("We show how much clone leakage would inflate the scores, measure whether the highlighted lines hit the "
              "annotated vulnerable lines, and state the limits plainly: the model learns tool-generated labels, "
              "cannot see weakness types that have no training label, and is not a substitute for an audit.")

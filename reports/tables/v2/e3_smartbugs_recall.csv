@@ -1,0 +1,11 @@
+smartbugs_category,mapped_class,status,contracts,recall,ci_low,ci_high,mean_probability,any_flag_rate,contracts_no_overlap,recall_no_overlap,ci_low_no_overlap,ci_high_no_overlap
+unchecked_low_level_calls,unchecked-calls,confirmed,52,0.4423,0.3077,0.5769,0.3249,0.7500,52.0000,0.4423,0.3077,0.5769
+reentrancy,reentrancy,confirmed,31,0.5161,0.3226,0.6774,0.2380,0.8387,31.0000,0.5161,0.3226,0.6774
+bad_randomness,bad-randomness,confirmed,8,0.7500,0.5000,1.0000,0.6976,0.8750,8.0000,0.7500,0.5000,1.0000
+access_control,access-control,partial,18,0.6667,0.4444,0.8889,0.5402,0.6667,18.0000,0.6667,0.4444,0.8889
+arithmetic,-,not evaluated,15,,,,,0.2000,,,,
+denial_of_service,-,not evaluated,6,,,,,0.8333,,,,
+time_manipulation,-,not evaluated,5,,,,,0.8000,,,,
+front_running,-,not evaluated,4,,,,,0.5000,,,,
+other,-,not evaluated,3,,,,,0.6667,,,,
+short_addresses,-,not evaluated,1,,,,,0.0000,,,,

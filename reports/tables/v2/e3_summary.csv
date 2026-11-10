@@ -1,0 +1,7 @@
+model,key,smartbugs_pooled_recall_confirmed,smartbugs_pooled_recall_confirmed_no_overlap,smartbugs_confirmed_contracts_no_overlap,test_clean_contracts,false_alarm_rate_on_clean_test,macro_fpr_test
+Majority / prior baseline,prior,1.0000,1.0000,91,2823,1.0000,1.0000
+Logistic regression,logreg,0.4505,0.4505,91,2823,0.3231,0.1758
+Decision tree,tree,0.4835,0.4835,91,2823,0.6468,0.3583
+Random forest,forest,0.2527,0.2527,91,2823,0.3277,0.1928
+K-nearest neighbours,knn,0.5495,0.5495,91,2823,0.6932,0.2680
+MLP neural network,mlp,0.4945,0.4945,91,2823,0.2820,0.1624

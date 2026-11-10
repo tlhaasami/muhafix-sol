@@ -19,6 +19,22 @@ RGB_ICE = RGBColor(0xCA, 0xDC, 0xFC)
 
 
 
+
+def _v2_bullet() -> list:
+    """One conclusion bullet for model-v2 (retrained without the SmartBugs overlap), if its results exist."""
+    import pandas as pd
+    from src.config import ROOT, load_config
+
+    t2 = ROOT / load_config().get("variants", {}).get("v2", {}).get("paths", {}).get("tables_dir", "reports/tables/v2")
+    try:
+        e1 = pd.read_csv(t2 / "e1_test_summary.csv").set_index("key").loc["mlp"]
+        s3 = pd.read_csv(t2 / "e3_summary.csv").set_index("key").loc["mlp"]
+    except (FileNotFoundError, KeyError):
+        return []
+    return [f"model-v2, retrained without the overlap: test {e1['macro_pr_auc']:.3f} PR-AUC, SmartBugs recall "
+            f"{s3['smartbugs_pooled_recall_confirmed']:.1%} on all 91 contracts (fully independent)"]
+
+
 def _short(case_id: str) -> str:
     """File name of a case study, with long address-style names shortened to fit a card title."""
     name = case_id.split("/")[-1]
@@ -261,6 +277,7 @@ def build(deck: Deck, f: Facts) -> None:
     deck.text(s, "Conclusion", I(0.8), I(0.7), I(11.5), I(0.9), 40, WHITE, True, "Cambria")
     deck.bullets(s, [f"Working ML triage tool: {MODEL_NAMES[f.primary]} with {prim['macro_pr_auc']:.3f} macro PR-AUC on unseen families",
                      f"Independent check: {pct(pooled_clean)} recall on human-annotated SmartBugs contracts with no copy in training",
+                     ] + _v2_bullet() + [
                      "Honest evaluation: clone-aware split, frozen model, leakage measured",
                      "Next: code-model embeddings, human labels for missing classes, cloud deployment"],
                  I(0.8), I(2.0), I(11.5), I(4.2), 20, WHITE)
