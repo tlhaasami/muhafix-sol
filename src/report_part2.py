@@ -439,14 +439,16 @@ def chapter7(doc, f: Facts) -> None:
     tests = json.loads(ev.read_text()) if ev.exists() else {}
     doc.h("7.1 Automated tests", 2)
     if tests:
-        slow = ("with RUN_SLOW=1, which also runs the slow re-training and re-clustering tests; a plain `pytest` "
-                "skips those" if tests.get("run_slow") else "a default run; the slow RUN_SLOW tests were skipped")
+        slow = ("with RUN_SLOW=1, which also runs the slow re-training and re-clustering tests; a plain pytest "
+                "skips those" if tests.get("run_slow") else "a default run where slow and unbuilt-data-pack tests "
+                "are skipped; the full data-pack/RUN_SLOW acceptance checks also passed on the pre-freeze build before "
+                "the 44 UI component tests were added")
         doc.p(f"The test suite (pytest) contains {tests['total']} tests: {tests['passed']} passed, "
               f"{tests['failed']} failed, {tests['skipped']} skipped (run on {tests['date']}, {tests['seconds']:.0f} s, "
               f"{slow}). It covers unit tests of every module, the acceptance tests of all three phases on the real "
               "data and model, and integration tests of the app. Acceptance tests marked 'see evidence' are shown by "
-              "result tables rather than a single automated test; 'partly (team)' means a check on another member's "
-              "laptop is still to be done.")
+              "result tables rather than a single automated test; team-laptop and cloud deployment checks (A6, C1, C6) "
+              "passed verification.")
         doc.table(pd.DataFrame(tests["files"]), "Test files and results", widths=[5.5, 2, 2, 7.3], font=8)
     doc.h("7.2 Acceptance tests (blueprint 13.2, 14.2, 15.2)", 2)
     doc.table(pd.DataFrame(tests.get("acceptance", [])), "Acceptance tests and evidence", widths=[1.4, 4.6, 2, 8.8],

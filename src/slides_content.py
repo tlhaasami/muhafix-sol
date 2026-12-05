@@ -75,7 +75,7 @@ def build(deck: Deck, f: Facts) -> None:
     s = deck.slide()
     deck.title(s, "Paste a contract, get an explained risk report in seconds")
     deck.image(s, FIG / "app_1_reentrancy_result.png", I(0.6), I(1.55), w=I(7.6))
-    deck.bullets(s, [("Probabilities ", f"for {len(f.classes)} weakness types"), ("Risk level ", "low / medium / high with its rule"),
+    deck.bullets(s, [("Probabilities ", f"for {len(f.classes)} weakness types"), ("Risk level ", "low / medium / high (+ Critical UI tier)"),
                      ("Highlighted lines ", "that drive the score"), ("Similar contracts ", "from 45K real deployments"),
                      ("Download ", "a Markdown / JSON report")], I(8.6), I(1.8), I(4.2), I(4.5), 17)
 
@@ -205,7 +205,7 @@ def build(deck: Deck, f: Facts) -> None:
                      "Live cloud: muhafix-sol-...streamlit.app",
                      "Paste, upload or pick one of 6 samples",
                      "Plain-language explanation + typical fix", "Sensitivity slider, model toggle, batch scan",
-                     "Metrics tab reads the same tables as the report", "Disclaimer always visible"],
+                     "Model benchmarks tab reads the same tables as the report", "Disclaimer always visible"],
                  I(8.8), I(1.8), I(4.0), I(4.8), 15)
 
     # 16 Testing -----------------------------------------------------------
@@ -213,8 +213,10 @@ def build(deck: Deck, f: Facts) -> None:
     deck.title(s, "Testing: evidence, not claims")
     tj = path("docs_dir") / "test_evidence.json"
     tests = json.loads(tj.read_text()) if tj.exists() else {"total": 0, "passed": 0}
+    skipped = tests.get("skipped", 0)
+    slow_note = " (with RUN_SLOW=1)" if tests.get("run_slow") else (f" ({skipped} slow/data-pack skipped)" if skipped else "")
     deck.stat(s, I(0.6), I(1.7), I(3.9), f"{tests['passed']}/{tests['total']}",
-              "automated tests passing" + (" (with RUN_SLOW=1)" if tests.get("run_slow") else ""))
+              f"automated tests passing{slow_note}")
     acc = tests.get("acceptance", [])
     n_pass = sum(a["status"] == "passed" for a in acc)
     n_evid = sum(a["status"] == "see evidence" for a in acc)

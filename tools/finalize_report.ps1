@@ -11,6 +11,7 @@ $pptx = Join-Path $root "reports\Muhafiz_sol_Slides.pptx"
 $word = New-Object -ComObject Word.Application
 $word.Visible = $false
 $word.DisplayAlerts = 0
+$word.AutomationSecurity = 3
 $tmp = Join-Path $env:TEMP "muhafiz_report_toc.docx"
 try {
     # open read-only (an editable open of a freshly generated file can stall on a hidden dialog), save a copy

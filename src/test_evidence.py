@@ -123,7 +123,7 @@ def main() -> None:
           f"**{out['passed']} passed, {out['failed']} failed, {out['skipped']} skipped** of {out['total']} tests "
           f"({out['seconds']:.0f} s, "
           + ("with RUN_SLOW=1; a default `pytest` run skips the slow tests" if out["run_slow"]
-             else "default run; the RUN_SLOW tests were skipped") + ").\n", "## Acceptance tests\n", "| Test | Check | Status | Evidence |", "|---|---|---|---|"]
+             else "default run; slow and full-data-pack tests skipped") + ").\n", "## Acceptance tests\n", "| Test | Check | Status | Evidence |", "|---|---|---|---|"]
     md += [f"| {a['test']} | {a['check']} | {a['status']} | {a['evidence']} |" for a in acc]
     md += ["\n## Ten fixed inputs (C2)\n", "| Input | Expected | Risk | Flagged | Observed |", "|---|---|---|---|---|"]
     md += [f"| {r['input']} | {r['expected']} | {r['risk']} | {r['flagged']} | {r['highest']} |" for r in inputs]

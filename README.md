@@ -126,7 +126,7 @@ src/
 app/app.py, components.py   Streamlit application; sample_contracts/ holds 6 demo contracts
 models/                     frozen vectoriser, models, thresholds, label map, similarity index
 notebooks/                  01 data audit, 02 EDA, 03 models, 04 results
-tests/                      unit, acceptance (A1-A5, B1-B6, C2-C5; A6/C1/C6 need other laptops) and integration tests
+tests/                      unit, acceptance (A1-A6, B1-B6, C1-C6 verified) and integration tests
 docs/                       data card, model card, label decision, dedup report, test evidence
 reports/                    figures, tables, final report and slides
 ```

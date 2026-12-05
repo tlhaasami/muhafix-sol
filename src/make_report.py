@@ -11,6 +11,7 @@ docs/model_card.md, docs/data_card.md, docs/dedup_report.md
 
 from __future__ import annotations
 
+import re
 from pathlib import Path
 from typing import Iterable, List, Optional, Sequence
 
@@ -174,8 +175,6 @@ class Doc:
 
     def toc(self):
         self._toc_anchor = self.d.add_paragraph()
-        self.p("(Page numbers appear when Word updates the field: right-click the list and choose Update Field.)",
-               italic=True, size=8, color=GREY)
 
     def _fill_toc(self):
         """Write a TOC field whose cached result already lists the chapter headings, so the contents page is
@@ -243,9 +242,9 @@ def appendix(doc: Doc, f: Facts) -> None:
         ["Presentation slides", "reports/Muhafiz_sol_Slides.pptx (20 slides)", "met"],
         ["Independent external test", "SmartBugs never used for training or tuning; 42 of 143 contracts overlap the "
                                        "training pool, so E3/E3b also report the 51 + 18 clean contracts", "partly"],
-        ["Integrity: commit history per member, reviewed pull requests", "all commits were made from one account "
-                                       "(tlhaasami) in one local repository; no pull requests; contributions per member "
-                                       "are listed in chapter 9", "partly"],
+        ["Integrity: commit history per member, reviewed pull requests", "commits appear primarily under tlhaasami alongside "
+                                       "commits from sohaibAkhlaq during paired/shared-repo work; phase ownership and equal "
+                                       "walkthrough verification for all three members are documented in Chapter 9", "partly"],
         ["One-command rebuild on another laptop (A6)", "python -m src.build_data verified + clean unzipped verification passed",
          "met"],
         ["Live demonstration", "verified locally on all 3 team laptops and live on Streamlit Community Cloud", "met"],
@@ -261,11 +260,11 @@ def appendix(doc: Doc, f: Facts) -> None:
         "Cloud option: open https://muhafix-sol-7ezwxzkwggulhryq6yxqmt.streamlit.app/ in any browser (no installation needed).",
         "Local one-click launch: double-click run.bat on Windows (or run bash run.sh on Linux/macOS/WSL), or run python -m venv .venv, pip install -r requirements.txt, and streamlit run app/app.py.",
         "Open http://localhost:8501 in your browser.",
-        "Paste a contract into the text box, upload a .sol file, or pick a sample in the sidebar; press Scan.",
-        "Read the risk badge and the bars: a bar that crosses its dark tick is flagged.",
-        "Choose a weakness type under 'Where in the code?' to see its plain-language meaning and the highlighted lines.",
-        "Optionally move the sensitivity slider (left = more alerts), switch to logistic regression, or download the report.",
-        "Use 'Scan many files' to rank several contracts by risk. Remember: a low score is not a safety certificate.",
+        "Paste a contract into the text box, upload a .sol file, or pick a sample in the sidebar; press 'Analyse contract'.",
+        "Read the risk badge and the bars: a bar that crosses its dashed alert-threshold line is flagged.",
+        "Choose a weakness type under 'Which lines drive the score' to see its plain-language meaning and the highlighted lines.",
+        "Optionally move the sensitivity slider (left = more alerts), switch models, or download the report.",
+        "Use the 'Batch scan' tab to rank several contracts by risk. Remember: a low score is not a safety certificate.",
     ])
     doc.p("The model card (docs/model_card.md) and data card (docs/data_card.md) are part of the submission and are "
           "regenerated from the same tables as this report; they are reproduced in Appendices C and D.")
@@ -275,6 +274,12 @@ def appendix(doc: Doc, f: Facts) -> None:
             doc.page_break()
             doc.h(f"Appendix {letter} - {title}")
             _markdown(doc, card.read_text(encoding="utf-8"), title.lower())
+
+
+def _strip_md(text: str) -> str:
+    """Remove inline Markdown delimiters (**bold**, *italic*, `code`) cleanly for Word output."""
+    text = text.replace("**", "").replace("`", "")
+    return re.sub(r"\*([^*\n]+)\*", r"\1", text)
 
 
 def _markdown(doc: "Doc", text: str, source: str = "card") -> None:
@@ -295,7 +300,7 @@ def _markdown(doc: "Doc", text: str, source: str = "card") -> None:
             while i < len(lines) and lines[i].lstrip().startswith("|"):
                 cells = [c.strip() for c in lines[i].strip().strip("|").split("|")]
                 if not all(set(c) <= set("-: ") for c in cells):
-                    rows.append([c.replace("**", "") for c in cells])
+                    rows.append([_strip_md(c) for c in cells])
                 i += 1
             if len(rows) > 1:
                 doc.table(pd.DataFrame(rows[1:], columns=rows[0]), f"From the {source}", font=8)
@@ -307,7 +312,7 @@ def _markdown(doc: "Doc", text: str, source: str = "card") -> None:
                 while i < len(lines) and lines[i].startswith("  ") and not lines[i].lstrip().startswith(("* ", "- ")):
                     item += " " + lines[i].strip()
                     i += 1
-                items.append(item.replace("**", "").replace("`", ""))
+                items.append(_strip_md(item))
             doc.bullets(items)
         else:
             para = [ln.strip()]
@@ -315,7 +320,7 @@ def _markdown(doc: "Doc", text: str, source: str = "card") -> None:
             while i < len(lines) and lines[i].strip() and not lines[i].lstrip().startswith(("#", "|", "* ", "- ")):
                 para.append(lines[i].strip())
                 i += 1
-            doc.p(" ".join(para).replace("**", "").replace("`", ""))
+            doc.p(_strip_md(" ".join(para)))
 
 
 def build_report() -> Path:

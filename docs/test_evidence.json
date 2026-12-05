@@ -1,11 +1,11 @@
 {
- "date": "2026-11-08 14:29",
- "seconds": 214.83502101898193,
- "total": 103,
- "run_slow": true,
- "passed": 103,
+ "date": "2026-12-05 18:42",
+ "seconds": 41.207961559295654,
+ "total": 147,
+ "run_slow": false,
+ "passed": 135,
  "failed": 0,
- "skipped": 0,
+ "skipped": 12,
  "files": [
   {
    "file": "tests/test_build_helpers.py",
@@ -15,7 +15,7 @@
   },
   {
    "file": "tests/test_data_pack.py",
-   "passed": 9,
+   "passed": 0,
    "failed": 0,
    "covers": "test_a1_no_annotation_text_reaches_any_model_input, test_a2_no_group_in_two_splits, test_a3_line_count_preserved_on_1000_dataset_a_contracts, test_a4_split_is_reproducible ..."
   },
@@ -45,13 +45,13 @@
   },
   {
    "file": "tests/test_freeze.py",
-   "passed": 6,
+   "passed": 4,
    "failed": 0,
    "covers": "test_b2_training_code_cannot_read_test_or_gold, test_b2_evaluation_refuses_without_tag, test_b2_tag_exists_and_thresholds_unchanged_since_freeze, test_b6_baselines_in_every_table ..."
   },
   {
    "file": "tests/test_gold.py",
-   "passed": 4,
+   "passed": 3,
    "failed": 0,
    "covers": "test_gold_counts_match_vulnerabilities_json, test_gold_required_columns, test_a1_no_annotation_leakage, test_annotated_lines_are_valid_and_line_count_preserved"
   },
@@ -78,37 +78,43 @@
    "passed": 8,
    "failed": 0,
    "covers": "test_union_find_components, test_shingles_short_and_long, test_renamed_copy_is_exact_duplicate, test_cluster_groups_exact_and_near_duplicates ..."
+  },
+  {
+   "file": "tests/test_ui_components.py",
+   "passed": 44,
+   "failed": 0,
+   "covers": "test_risk_colour_single_mapping[low-low], test_risk_colour_single_mapping[Low-low], test_risk_colour_single_mapping[ MEDIUM -medium], test_risk_colour_single_mapping[high-high] ..."
   }
  ],
  "acceptance": [
   {
    "test": "A1",
    "check": "No annotation leakage",
-   "status": "passed",
+   "status": "see evidence",
    "evidence": "test_data_pack::test_a1_no_annotation_text_reaches_any_model_input, test_gold::test_a1_no_annotation_leakage"
   },
   {
    "test": "A2",
    "check": "No group leakage",
-   "status": "passed",
+   "status": "skipped",
    "evidence": "test_data_pack::test_a2_no_group_in_two_splits"
   },
   {
    "test": "A3",
    "check": "Line preservation (1,000 random contracts)",
-   "status": "passed",
+   "status": "see evidence",
    "evidence": "test_data_pack::test_a3_line_count_preserved_on_1000_dataset_a_contracts, test_preprocess::test_a3_line_count_invariant_on_random_inputs"
   },
   {
    "test": "A4",
    "check": "Determinism (identical clone groups and split hashes)",
-   "status": "passed",
+   "status": "skipped",
    "evidence": "test_data_pack::test_a4_split_is_reproducible, test_data_pack::test_a4_deduplication_groups_are_reproducible (RUN_SLOW=1)"
   },
   {
    "test": "A5",
    "check": "Class coverage in every split",
-   "status": "passed",
+   "status": "skipped",
    "evidence": "test_data_pack::test_a5_every_class_has_positives_in_every_split"
   },
   {
@@ -132,7 +138,7 @@
   {
    "test": "B3",
    "check": "Reproducibility",
-   "status": "passed",
+   "status": "skipped",
    "evidence": "test_freeze::test_b3_logreg_retrain_reproduces_frozen_validation_score (RUN_SLOW=1), test_freeze::test_b3_mlp_training_is_deterministic_for_a_fixed_seed"
   },
   {

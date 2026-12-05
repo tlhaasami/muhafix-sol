@@ -30,7 +30,7 @@ CHROME_CANDIDATES = [r"C:\Program Files\Google\Chrome\Application\chrome.exe",
 
 SHOTS = [
     ("app_1_reentrancy_result", "?sample=02_reentrancy_bank.sol&scan=1", 0, 1500),
-    ("app_2_highlighted_code", "?sample=02_reentrancy_bank.sol&scan=1", 1150, 1500),
+    ("app_2_highlighted_code", "?sample=02_reentrancy_bank.sol&scan=1", 2350, 1500),
     ("app_3_clean_token", "?sample=01_clean_token.sol&scan=1", 0, 1300),
 ]
 
