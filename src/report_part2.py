@@ -456,6 +456,13 @@ def chapter7(doc, f: Facts) -> None:
     doc.h("7.3 The ten fixed test inputs (C2)", 2)
     if tests.get("ten_inputs"):
         doc.table(pd.DataFrame(tests["ten_inputs"]), "Ten fixed inputs: expected vs observed behaviour", font=8)
+    shot = FIG / "inference_testing_batch.png"
+    if shot.exists():
+        doc.p(f"Inference testing in the app. Figure {doc.fig_no + 1} shows the six sample contracts uploaded together to "
+              "the Batch scan tab and scored by the frozen MLP. The flagged families and scores match the table above: "
+              "the four vulnerable samples are flagged and the two safe ones are not. The app displays a high-risk "
+              "contract as Critical when a flagged score reaches 85%.")
+        doc.figure(shot, "Inference testing: batch scan of the six sample contracts in the app", 15.5)
     # ---------------- E3b
     doc.h("7.4 E3b - Do the highlighted lines point at the real bug?", 2)
     hr = f.t["e3b_hit_rate"]
